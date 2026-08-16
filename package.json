@@ -1,0 +1,33 @@
+{
+  "name": "electronss",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "next:dev": "next dev",
+    "next:build": "next build",
+    "electron:build": "tsc -p electron",
+    "electron:watch": "tsc -p electron -w --preserveWatchOutput",
+    "electron:start": "electron .",
+    "dev": "npm run electron:build && concurrently -k -n next,electron-watch,electron -c cyan,yellow,green \"npm run next:dev\" \"npm run electron:watch\" \"npm run electron:start\"",
+    "build": "npm run next:build && npm run electron:build",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-easy-crop": "^6.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^10.0.3",
+    "electron": "^42.4.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "typescript": "^5"
+  }
+}
